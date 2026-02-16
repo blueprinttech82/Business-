@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chiponde Products</title>
+<style>
+body{
+font-family:Arial;
+margin:0;
+background:#f2f2f2;
+}
+header{
+background:#2e7d32;
+color:white;
+padding:20px;
+text-align:center;
+font-size:32px;
+font-weight:bold;
+}
+.product{
+background:white;
+margin:20px;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+text-align:center;
+}
+.product img{
+width:90%;
+max-width:400px;
+border-radius:10px;
+}
+.price{
+font-size:28px;
+color:green;
+font-weight:bold;
+}
+button{
+padding:12px 20px;
+font-size:18px;
+border:none;
+border-radius:8px;
+background:#2e7d32;
+color:white;
+cursor:pointer;
+}
+button:hover{background:#1b5e20;}
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+padding:15px;
+border-radius:50%;
+font-size:22px;
+color:white;
+text-decoration:none;
+}
+#adminPanel{
+display:none;
+background:#fff3cd;
+padding:20px;
+margin:20px;
+border-radius:10px;
+}
+input{
+padding:10px;
+margin:5px;
+width:90%;
+font-size:18px;
+}
+</style>
+</head>
+<body>
+
+<header>CHIPONDE PRODUCTS</header>
+
+<div class="product">
+<img id="productImg" src="" alt="Chiponde">
+<h2 id="productName">Quality Chiponde</h2>
+<p class="price">MK <span id="productPrice">5000</span></p>
+</div>
+
+<a class="whatsapp" href="https://wa.me/265992432868">💬</a>
+
+<center>
+<button onclick="showLogin()">Admin Login</button>
+</center>
+
+<div id="loginBox" style="display:none;text-align:center;">
+<h2>Admin Login</h2>
+<input type="password" id="adminPass" placeholder="Enter password"><br>
+<button onclick="login()">Login</button>
+</div>
+
+<div id="adminPanel">
+<h2>Admin Panel</h2>
+
+<input type="text" id="newName" placeholder="Product Name"><br>
+<input type="number" id="newPrice" placeholder="Product Price"><br>
+
+<input type="file" id="imageInput" accept="image/*"><br><br>
+
+<button onclick="updateProduct()">Update Product</button>
+
+<h3>Change Password</h3>
+<input type="password" id="newPass" placeholder="New Password"><br>
+<button onclick="changePassword()">Change Password</button>
+</div>
+
+<script>
+// Default data
+if(!localStorage.getItem("password")){
+localStorage.setItem("password","1234");
+localStorage.setItem("name","Quality Chiponde");
+localStorage.setItem("price","5000");
+localStorage.setItem("image","");
+}
+
+function loadData(){
+document.getElementById("productName").innerText=localStorage.getItem("name");
+document.getElementById("productPrice").innerText=localStorage.getItem("price");
+
+let img = localStorage.getItem("image");
+if(img){
+document.getElementById("productImg").src = img;
+}else{
+document.getElementById("productImg").src="https://via.placeholder.com/400x300?text=Upload+Image";
+}
+}
+loadData();
+
+function showLogin(){
+document.getElementById("loginBox").style.display="block";
+}
+
+function login(){
+let pass=document.getElementById("adminPass").value;
+if(pass===localStorage.getItem("password")){
+document.getElementById("adminPanel").style.display="block";
+document.getElementById("loginBox").style.display="none";
+alert("Welcome Admin");
+}else{
+alert("Wrong Password");
+}
+}
+
+function updateProduct(){
+let name=document.getElementById("newName").value;
+let price=document.getElementById("newPrice").value;
+let file=document.getElementById("imageInput").files[0];
+
+if(name) localStorage.setItem("name",name);
+if(price) localStorage.setItem("price",price);
+
+if(file){
+let reader = new FileReader();
+reader.onload=function(){
+localStorage.setItem("image",reader.result);
+loadData();
+};
+reader.readAsDataURL(file);
+}else{
+loadData();
+}
+
+alert("Product Updated");
+}
+
+function changePassword(){
+let newPass=document.getElementById("newPass").value;
+if(newPass){
+localStorage.setItem("password",newPass);
+alert("Password Changed");
+}
+}
+</script>
+
+</body>
+</html>
